@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张三 - 学术简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* 头部信息 */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header .title {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95em;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* 教育背景 */
+        .education-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .education-school {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .education-degree {
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .education-date {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+
+        .education-field {
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .education-details {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* 研究兴趣 */
+        .research-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .interest-tag {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid #bdc3c7;
+        }
+
+        /* 经历项目 */
+        .experience-item, .publication-item, .project-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .experience-item:last-child, .publication-item:last-child, .project-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .item-author {
+            color: #3498db;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .item-institution {
+            color: #34495e;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .item-date {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+
+        .item-role {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .item-description {
+            color: #555;
+            text-align: justify;
+        }
+
+        .item-description ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .item-description li {
+            margin-bottom: 5px;
+        }
+
+        /* 出版物 */
+        .publication-item {
+            padding-left: 15px;
+        }
+
+        .publication-item::before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+        }
+
+        .publication-item {
+            position: relative;
+        }
+
+        /* 技能 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+        .skill-category h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            background: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .education-header, .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .education-date, .item-date {
+                margin-top: 5px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                margin: 0;
+            }
+            
+            .header {
+                background: #2c3e50 !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部信息 -->
+        <header class="header">
+            <h1>张三</h1>
+            <div class="title">计算机科学与技术 · 博士研究生</div>
+            <div class="contact-info">
+                <span>📧 zhangsan@example.edu.cn</span>
+                <span>📱 +86 138-0000-0000</span>
+                <span>🏠 北京市海淀区</span>
+                <span>🌐 https://zhangsan-research.github.io</span>
+            </div>
+        </header>
+
+        <!-- 主要内容 -->
+        <main class="main-content">
+            <!-- 研究兴趣 -->
+            <section class="section">
+                <h2 class="section-title">研究兴趣</h2>
+                <div class="research-interests">
+                    <span class="interest-tag">机器学习</span>
+                    <span class="interest-tag">深度学习</span>
+                    <span class="interest-tag">计算机视觉</span>
+                    <span class="interest-tag">自然语言处理</span>
+                    <span class="interest-tag">人工智能</span>
+                    <span class="interest-tag">数据挖掘</span>
+                </div>
+            </section>
+
+            <!-- 教育背景 -->
+            <section class="section">
+                <h2 class="section-title">教育背景</h2>
+                
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <div class="education-school">清华大学</div>
+                            <div class="education-degree">博士研究生</div>
+                        </div>
+                        <div class="education-date">2021.09 - 至今</div>
+                    </div>
+                    <div class="education-field">计算机科学与技术 · 人工智能方向</div>
+                    <div class="education-details">GPA: 3.8/4.0 | 主要研究深度学习在计算机视觉中的应用，发表顶会论文3篇</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <div class="education-school">北京大学</div>
+                            <div class="education-degree">硕士研究生</div>
+                        </div>
+                        <div class="education-date">2018.09 - 2021.06</div>
+                    </div>
+                    <div class="education-field">计算机应用技术</div>
+                    <div class="education-details">GPA: 3.9/4.0 | 研究方向：机器学习算法优化，获优秀毕业生称号</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <div class="education-school">北京理工大学</div>
+                            <div class="education-degree">学士学位</div>
+                        </div>
+                        <div class="education-date">2014.09 - 2018.06</div>
+                    </div>
+                    <div class="education-field">软件工程</div>
+                    <div class="education-details">GPA: 3.7/4.0 | 获得国家奖学金，校级优秀学生干部</div>
+                </div>
+            </section>
+
+            <!-- 研究经历 -->
+            <section class="section">
+                <h2 class="section-title">研究经历</h2>
+                
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">基于Transformer的医学图像分割研究</div>
+                            <div class="item-institution">清华大学计算机系</div>
+                        </div>
+                        <div class="item-date">2022.03 - 至今</div>
+                    </div>
+                    <div class="item-role">项目负责人</div>
+                    <div class="item-description">
+                        <p>致力于开发高效的医学图像分割算法，提升疾病诊断的准确性和效率。</p>
+                        <ul>
+                            <li>提出新型注意力机制，在BraTS挑战赛上达到SOTA性能</li>
+                            <li>发表顶会论文2篇，申请专利1项</li>
+                            <li>与北京协和医院合作，进行临床验证</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">多模态学习在推荐系统中的应用</div>
+                            <div class="item-institution">北京大学信息科学技术学院</div>
+                        </div>
+                        <div class="item-date">2020.09 - 2021.06</div>
+                    </div>
+                    <div class="item-role">核心研究员</div>
+                    <div class="item-description">
+                        <p>研究如何有效融合文本、图像和用户行为数据，提升推荐系统的精准度。</p>
+                        <ul>
+                            <li>构建多模态融合模型，点击率提升23%</li>
+                            <li>在KDD Cup竞赛中获得Top 10名次</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 发表论文 -->
+            <section class="section">
+                <h2 class="section-title">发表论文</h2>
+                
+                <div class="publication-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">MedTransformer: A Novel Attention Mechanism for Medical Image Segmentation</div>
+                            <div class="item-author">Zhang San, Li Si, Wang Wu</div>
+                        </div>
+                        <div class="item-date">2023</div>
+                    </div>
+                    <div class="item-institution">CVPR 2023 (CCF A类会议)</div>
+                    <div class="item-description">提出新型Transformer架构，在医学图像分割任务中取得突破性进展。</div>
+                </div>
+
+                <div class="publication-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Efficient Multi-modal Learning for Recommendation Systems</div>
+                            <div class="item-author">Zhang San, Zhao Liu</div>
+                        </div>
+                        <div class="item-date">2022</div>
+                    </div>
+                    <div class="item-institution">KDD 2022 (CCF A类会议)</div>
+                    <div class="item-description">针对大规模推荐系统提出高效的多模态学习框架，显著提升推荐质量。</div>
+                </div>
+
+                <div class="publication-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Deep Learning Approaches for Time Series Analysis</div>
+                            <div class="item-author">Zhang San, et al.</div>
+                        </div>
+                        <div class="item-date">2021</div>
+                    </div>
+                    <div class="item-institution">AAAI 2021 (CCF A类会议)</div>
+                    <div class="item-description">系统性地研究了深度学习在时间序列分析中的应用和优化方法。</div>
+                </div>
+            </section>
+
+            <!-- 项目经历 -->
+            <section class="section">
+                <h2 class="section-title">项目经历</h2>
+                
+                <div class="project-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">智能医疗影像分析平台</div>
+                            <div class="item-institution">校企合作项目</div>
+                        </div>
+                        <div class="item-date">2022.01 - 2023.06</div>
+                    </div>
+                    <div class="item-role">技术负责人</div>
+                    <div class="item-description">
+                        开发基于深度学习的医疗影像辅助诊断系统，支持CT、MRI等多种模态。
+                        <ul>
+                            <li>系统已在北京3家三甲医院部署使用</li>
+                            <li>获得2023年产学研合作创新奖</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">大规模分布式机器学习平台</div>
+                            <div class="item-institution">实验室科研项目</div>
+                        </div>
+                        <div class="item-date">2020.03 - 2021.12</div>
+                    </div>
+                    <div class="item-role">核心开发者</div>
+                    <div class="item-description">
+                        设计并实现支持千万级样本的高效训练平台。
+                        <ul>
+                            <li>支持多种主流深度学习框架</li>
+                            <li>训练效率提升40%以上</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 专业技能 -->
+            <section class="section">
+                <h2 class="section-title">专业技能</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>编程语言</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">Java</span>
+                            <span class="skill-item">C++</span>
+                            <span class="skill-item">MATLAB</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>深度学习框架</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">PyTorch</span>
+                            <span class="skill-item">TensorFlow</span>
+                            <span class="skill-item">MXNet</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>工具与平台</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">Linux</span>
+                            <span class="skill-item">Git</span>
+                            <span class="skill-item">Docker</span>
+                            <span class="skill-item">AWS</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>其他技能</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">数学建模</span>
+                            <span class="skill-item">算法设计</span>
+                            <span class="skill-item">学术写作</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
